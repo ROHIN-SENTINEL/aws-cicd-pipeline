@@ -1,11 +1,8 @@
-
 #!/bin/bash
-set -e
-
-echo "Checking Nginx status..."
+set -euo pipefail
 systemctl is-active --quiet nginx
-
-echo "Testing web application..."
-curl -fsS http://localhost/ | grep -q "AWS CI/CD Pipeline Project"
-
-echo "Application validation successful"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+curl -fsS http://localhost/ -o "$tmp"
+grep -q "AWS CI/CD Pipeline Project" "$tmp"
+for path in academy/ games/packet-rush/ labs/ projects/; do curl -fsS -o /dev/null "http://localhost/$path"; done

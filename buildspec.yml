@@ -1,31 +1,24 @@
-
 version: 0.2
-
 phases:
-  install:
-    commands:
-      - echo "Starting build environment"
-
-  pre_build:
-    commands:
-      - echo "Preparing application"
-
   build:
     commands:
-      - echo "Building and testing application"
       - test -f index.html
       - test -f appspec.yml
       - grep -q "AWS CI/CD Pipeline Project" index.html
       - bash -n scripts/restart_server.sh
       - bash -n scripts/validate_service.sh
+      - python3 scripts/check_links.py
       - chmod +x scripts/*.sh
-
-  post_build:
-    commands:
-      - echo "Build phase completed"
-
 artifacts:
   files:
     - index.html
     - appspec.yml
+    - assets/**/*
+    - academy/**/*
+    - games/**/*
+    - labs/**/*
+    - learning-paths/**/*
+    - projects/**/*
+    - glossary/**/*
+    - interview-preparation/**/*
     - scripts/**/*

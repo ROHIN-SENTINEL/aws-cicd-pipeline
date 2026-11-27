@@ -1,11 +1,4 @@
-
 #!/bin/bash
-set -e
-
-echo "Checking Nginx configuration..."
+set -euo pipefail
 nginx -t
-
-echo "Restarting Nginx..."
 systemctl restart nginx
-
-echo "Nginx restarted successfully"

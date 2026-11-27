@@ -1,19 +1,30 @@
-
 version: 0.0
 os: linux
-
 files:
   - source: index.html
     destination: /var/www/html
-
+  - source: assets
+    destination: /var/www/html/assets
+  - source: academy
+    destination: /var/www/html/academy
+  - source: games
+    destination: /var/www/html/games
+  - source: labs
+    destination: /var/www/html/labs
+  - source: learning-paths
+    destination: /var/www/html/learning-paths
+  - source: projects
+    destination: /var/www/html/projects
+  - source: glossary
+    destination: /var/www/html/glossary
+  - source: interview-preparation
+    destination: /var/www/html/interview-preparation
 file_exists_behavior: OVERWRITE
-
 hooks:
-  AfterInstall:
+  ApplicationStart:
     - location: scripts/restart_server.sh
-      timeout: 300
+      timeout: 60
       runas: root
-
   ValidateService:
     - location: scripts/validate_service.sh
       timeout: 60
