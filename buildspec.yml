@@ -1,0 +1,27 @@
+
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Starting build environment"
+
+  pre_build:
+    commands:
+      - echo "Preparing application"
+
+  build:
+    commands:
+      - echo "Building and testing application"
+      - test -f index.html
+      - grep -q "AWS CI/CD Pipeline Project" index.html
+
+  post_build:
+    commands:
+      - echo "Build phase completed"
+
+artifacts:
+  files:
+    - index.html
+    - appspec.yml
+    - scripts/**/*
