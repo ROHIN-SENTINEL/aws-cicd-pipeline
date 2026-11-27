@@ -14,7 +14,11 @@ phases:
     commands:
       - echo "Building and testing application"
       - test -f index.html
+      - test -f appspec.yml
       - grep -q "AWS CI/CD Pipeline Project" index.html
+      - bash -n scripts/restart_server.sh
+      - bash -n scripts/validate_service.sh
+      - chmod +x scripts/*.sh
 
   post_build:
     commands:
